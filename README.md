@@ -9,3 +9,14 @@ AI-powered QA assistant built with TypeScript and the Google Gemini API (free ti
 
 ## Status
 Phase 4 (AI QA) in progress. Day 36: project setup and API smoke test done.
+
+## Usage
+```bash
+npm run generate                    # uses stories/login.md
+npm run generate -- stories/xyz.md  # any other story
+```
+Output is saved to `output/<story>.testcases.json`.
+
+## Observations (Day 37)
+- Model returns valid JSON in JSON mode, but the shape is still validated in code.
+- Reviewed the generated login test cases manually against the acceptance criteria.
