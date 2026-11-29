@@ -28,3 +28,14 @@ Output is saved to `output/<story>.testcases.json`.
 - Output is validated with a zod schema (src/schema.ts) before it is saved.
 - npm test runs offline tests for the template renderer and the schema.
 - Try: npm run generate -- stories/coupon.md
+
+## generateTestCases() (Day 39)
+Main function: src/generator.ts, exported from src/index.ts.
+
+    const { suite, meta } = await generateTestCases(requirement, { positive: 3, negative: 3, edge: 2 });
+
+- Validates the model output with zod; on failure it retries with the validation error added to the prompt (max 3 attempts by default).
+- Retries with backoff on 429/503, but fails immediately on auth or model errors.
+- Throws GenerationError (with attempts and last raw output) when it gives up.
+- meta contains attempts, duration, counts per type and whether the mix matches the request.
+- The LLM call is injectable (deps.ask), so all of this is tested offline with a mock: npm test.

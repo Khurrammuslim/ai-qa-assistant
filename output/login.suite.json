@@ -2,22 +2,21 @@
   "feature": "Login",
   "assumptions": [
     "The login page is accessible at the root URL or /login",
-    "Account lockout persists for 15 minutes",
-    "The password field is masked by default"
+    "Account locking applies globally to the specific user account after 5 consecutive failed attempts"
   ],
   "testCases": [
     {
       "id": "TC-001",
-      "title": "Valid credentials redirect user to dashboard",
+      "title": "Login with valid credentials redirects to dashboard",
       "type": "positive",
       "priority": "P1",
       "preconditions": [
-        "User is registered with email 'test@example.com' and password 'password123'",
-        "User is on the login page"
+        "User is on the login page",
+        "A registered user account exists with a valid email and a password of at least 8 characters"
       ],
       "steps": [
-        "Enter 'test@example.com' in the email field",
-        "Enter 'password123' in the password field",
+        "Enter a valid email in the email field",
+        "Enter a valid password in the password field",
         "Click the login button"
       ],
       "expected": "The user is redirected to /dashboard",
@@ -30,107 +29,104 @@
       "priority": "P2",
       "preconditions": [
         "User is on the login page",
-        "A password 'password123' is entered in the password field"
+        "Password field contains input"
       ],
       "steps": [
-        "Click the 'Show password' toggle"
+        "Click the \"Show password\" toggle"
       ],
-      "expected": "The password field text is visible in plain text",
+      "expected": "The characters in the password field are visible",
       "traceTo": "A \"Show password\" toggle reveals and hides the password field."
     },
     {
       "id": "TC-003",
-      "title": "Show password toggle hides the revealed password",
+      "title": "Show password toggle hides the password after being revealed",
       "type": "positive",
       "priority": "P2",
       "preconditions": [
         "User is on the login page",
-        "A password 'password123' is entered in the password field",
-        "The 'Show password' toggle is currently enabled and password is visible"
+        "Password field contains input",
+        "\"Show password\" toggle is currently enabled and password is visible"
       ],
       "steps": [
-        "Click the 'Show password' toggle again"
+        "Click the \"Show password\" toggle again"
       ],
-      "expected": "The password field text is masked",
+      "expected": "The characters in the password field are masked",
       "traceTo": "A \"Show password\" toggle reveals and hides the password field."
     },
     {
       "id": "TC-004",
-      "title": "Invalid credentials show error and remain on login page",
+      "title": "Login with invalid credentials shows error and stays on page",
       "type": "negative",
       "priority": "P1",
       "preconditions": [
         "User is on the login page"
       ],
       "steps": [
-        "Enter 'wrong@example.com' in the email field",
-        "Enter 'wrongpass' in the password field",
+        "Enter an incorrect email or password",
         "Click the login button"
       ],
-      "expected": "The error message 'Invalid email or password' is displayed and the user stays on the login page",
+      "expected": "The error message \"Invalid email or password\" is displayed and the user stays on the login page",
       "traceTo": "Invalid credentials show the error \"Invalid email or password\" and the user stays on the login page."
     },
     {
       "id": "TC-005",
-      "title": "Invalid email format does not allow login",
+      "title": "Login with invalid email format",
       "type": "negative",
-      "priority": "P2",
+      "priority": "P1",
       "preconditions": [
         "User is on the login page"
       ],
       "steps": [
-        "Enter 'invalid-email-format' in the email field",
-        "Enter 'password123' in the password field",
+        "Enter an email without a valid format in the email field",
+        "Enter a valid password in the password field",
         "Click the login button"
       ],
-      "expected": "The user remains on the login page and email format validation fails",
+      "expected": "The user remains on the login page and login is prevented due to invalid email format",
       "traceTo": "Email must be a valid email format."
     },
     {
       "id": "TC-006",
-      "title": "Password shorter than 8 characters does not allow login",
+      "title": "Login with password shorter than 8 characters",
       "type": "negative",
-      "priority": "P2",
+      "priority": "P1",
       "preconditions": [
         "User is on the login page"
       ],
       "steps": [
-        "Enter 'test@example.com' in the email field",
-        "Enter 'short' in the password field",
+        "Enter a valid email in the email field",
+        "Enter a password with fewer than 8 characters in the password field",
         "Click the login button"
       ],
-      "expected": "The user remains on the login page and password length validation fails",
+      "expected": "The user remains on the login page and login is prevented due to password length",
       "traceTo": "Password must be at least 8 characters."
     },
     {
       "id": "TC-007",
-      "title": "Account locks after 5 failed login attempts in a row",
+      "title": "Account locks after 5 consecutive failed login attempts",
       "type": "edge",
       "priority": "P1",
       "preconditions": [
-        "User is registered with email 'test@example.com'",
-        "User is on the login page"
+        "User is on the login page",
+        "A registered user account exists"
       ],
       "steps": [
-        "Enter 'test@example.com' in the email field",
-        "Enter 'wrongpass' in the password field",
-        "Click the login button 5 times consecutively with invalid credentials"
+        "Enter valid email with an incorrect password 5 times in a row, clicking login each time"
       ],
       "expected": "The account is locked for 15 minutes",
       "traceTo": "After 5 failed attempts in a row the account is locked for 15 minutes."
     },
     {
       "id": "TC-008",
-      "title": "Password meets the minimum boundary of exactly 8 characters",
+      "title": "Login with password of exactly 8 characters",
       "type": "edge",
       "priority": "P2",
       "preconditions": [
-        "User is registered with email 'test@example.com' and password '12345678'",
-        "User is on the login page"
+        "User is on the login page",
+        "A registered user account exists with a password of exactly 8 characters"
       ],
       "steps": [
-        "Enter 'test@example.com' in the email field",
-        "Enter '12345678' in the password field",
+        "Enter the valid email",
+        "Enter the password of exactly 8 characters",
         "Click the login button"
       ],
       "expected": "The user is redirected to /dashboard",

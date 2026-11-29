@@ -11,13 +11,18 @@ export const TestCaseSchema = z.object({
   traceTo: z.string().min(3),
 });
 
-export const TestSuiteSchema = z.object({
-  feature: z.string().min(1),
-  assumptions: z.array(z.string()),
-  testCases: z.array(TestCaseSchema).min(1),
-});
+export const TestSuiteSchema = z
+  .object({
+    feature: z.string().min(1),
+    assumptions: z.array(z.string()),
+    testCases: z.array(TestCaseSchema).min(1),
+  })
+  .refine((s) => new Set(s.testCases.map((t) => t.id)).size === s.testCases.length, {
+    message: "duplicate test case ids",
+  });
 
 export type TestSuite = z.infer<typeof TestSuiteSchema>;
+export type TestCase = z.infer<typeof TestCaseSchema>;
 
 export function parseSuite(raw: string): TestSuite {
   let json: unknown;
