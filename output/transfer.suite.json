@@ -1,0 +1,155 @@
+{
+  "feature": "Money transfer",
+  "assumptions": [
+    "What is the exact error message or behavior when transferring 0 or a negative amount?",
+    "How is the daily transfer limit tracked and what error message is displayed when it is exceeded?",
+    "What is the exact error message or behavior when attempting to transfer money to the user's own account?"
+  ],
+  "testCases": [
+    {
+      "id": "TC-001",
+      "title": "Transfer valid amount below threshold successfully reduces balance and shows confirmation",
+      "type": "positive",
+      "priority": "P1",
+      "preconditions": [
+        "User is logged in",
+        "Available balance is 500 EUR",
+        "Recipient IBAN is valid and belongs to another account"
+      ],
+      "steps": [
+        "Enter transfer amount of 100 EUR",
+        "Enter valid recipient IBAN",
+        "Submit the transfer"
+      ],
+      "expected": "The balance is reduced by the amount and a confirmation with a reference number is shown",
+      "traceTo": "After a successful transfer the balance is reduced by the amount and a confirmation with a reference number is shown."
+    },
+    {
+      "id": "TC-002",
+      "title": "Transfer amount above 1,000 EUR requires SMS confirmation code",
+      "type": "positive",
+      "priority": "P1",
+      "preconditions": [
+        "User is logged in",
+        "Available balance is 5,000 EUR",
+        "Recipient IBAN is valid and belongs to another account"
+      ],
+      "steps": [
+        "Enter transfer amount of 1,500 EUR",
+        "Enter valid recipient IBAN",
+        "Submit the transfer"
+      ],
+      "expected": "An SMS confirmation code prompt is displayed",
+      "traceTo": "Transfers above 1,000 EUR require an SMS confirmation code."
+    },
+    {
+      "id": "TC-003",
+      "title": "Transfer exact maximum daily limit of 5,000 EUR successfully",
+      "type": "positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged in",
+        "Available balance is 10,000 EUR",
+        "Recipient IBAN is valid and belongs to another account",
+        "Daily transfer total is 0 EUR"
+      ],
+      "steps": [
+        "Enter transfer amount of 5,000 EUR",
+        "Enter valid recipient IBAN",
+        "Enter valid SMS confirmation code",
+        "Submit the transfer"
+      ],
+      "expected": "The balance is reduced by the amount and a confirmation with a reference number is shown",
+      "traceTo": "The daily transfer limit is 5,000 EUR."
+    },
+    {
+      "id": "TC-004",
+      "title": "Invalid IBAN displays error message",
+      "type": "negative",
+      "priority": "P1",
+      "preconditions": [
+        "User is logged in",
+        "Available balance is 500 EUR"
+      ],
+      "steps": [
+        "Enter transfer amount of 50 EUR",
+        "Enter an invalid IBAN",
+        "Submit the transfer"
+      ],
+      "expected": "The UI shows 'Invalid IBAN'",
+      "traceTo": "The IBAN must be valid; an invalid IBAN shows \"Invalid IBAN\"."
+    },
+    {
+      "id": "TC-005",
+      "title": "Transfer amount exceeding available balance is prevented",
+      "type": "negative",
+      "priority": "P1",
+      "preconditions": [
+        "User is logged in",
+        "Available balance is 100 EUR",
+        "Recipient IBAN is valid and belongs to another account"
+      ],
+      "steps": [
+        "Enter transfer amount of 150 EUR",
+        "Enter valid recipient IBAN",
+        "Submit the transfer"
+      ],
+      "expected": "The transfer is not processed due to exceeding available balance",
+      "traceTo": "The amount must be greater than 0 and at most the available balance."
+    },
+    {
+      "id": "TC-006",
+      "title": "Transfer to user's own account is prevented",
+      "type": "negative",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged in",
+        "Available balance is 500 EUR"
+      ],
+      "steps": [
+        "Enter transfer amount of 50 EUR",
+        "Enter the user's own account IBAN",
+        "Submit the transfer"
+      ],
+      "expected": "The user cannot transfer money to their own account",
+      "traceTo": "The user cannot transfer money to their own account."
+    },
+    {
+      "id": "TC-007",
+      "title": "Transfer amount of exactly 0 is prevented",
+      "type": "edge",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged in",
+        "Available balance is 500 EUR",
+        "Recipient IBAN is valid and belongs to another account"
+      ],
+      "steps": [
+        "Enter transfer amount of 0 EUR",
+        "Enter valid recipient IBAN",
+        "Submit the transfer"
+      ],
+      "expected": "The transfer is not processed because the amount must be greater than 0",
+      "traceTo": "The amount must be greater than 0 and at most the available balance."
+    },
+    {
+      "id": "TC-008",
+      "title": "Transfer amount just above the daily limit of 5,000 EUR is prevented",
+      "type": "edge",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged in",
+        "Available balance is 10,000 EUR",
+        "Recipient IBAN is valid and belongs to another account",
+        "Daily transfer total is 0 EUR"
+      ],
+      "steps": [
+        "Enter transfer amount of 5,001 EUR",
+        "Enter valid recipient IBAN",
+        "Submit the transfer"
+      ],
+      "expected": "The transfer is prevented due to exceeding the daily transfer limit of 5,000 EUR",
+      "traceTo": "The daily transfer limit is 5,000 EUR."
+    }
+  ]
+}

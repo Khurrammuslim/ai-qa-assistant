@@ -51,3 +51,11 @@ Main function: src/generator.ts, exported from src/index.ts.
 - stories/ holds 5 requirements, evals/ holds a rubric per story.
 - npm run eval runs every story against v1 and v2 and prints PASS/FAIL, trace %, coverage % and invented content.
 - Results and observations: docs/prompt-iterations.md
+
+## JSON to Playwright converter (Day 41)
+- src/converter.ts turns a validated test suite into a Playwright spec (deterministic, no AI involved).
+- Each test case becomes test.fixme(...) with tags (@P1, @negative), a traceTo annotation, preconditions as comments and test.step() blocks for the steps and the expected result.
+- Strings are escaped with JSON.stringify and comments are single-line, so model output cannot inject code.
+- Usage: npm run generate -- stories/login.md, then npm run to-spec, then npm run pw:list
+- Generated specs live in generated/ and are type-checked by npm run typecheck.
+- Limitation: steps are TODO stubs. Selectors and assertions still have to be implemented by hand.
