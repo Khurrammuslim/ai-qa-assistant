@@ -4,10 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "tsx --test src/*.test.ts",
     "smoke": "tsx src/smoke.ts",
     "typecheck": "tsc --noEmit",
-    "generate": "tsx src/first-call.ts"
+    "generate": "tsx src/generate.ts"
   },
   "keywords": [],
   "author": "",
@@ -15,7 +15,8 @@
   "type": "module",
   "dependencies": {
     "@google/genai": "^2.32.0",
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

@@ -20,3 +20,11 @@ Output is saved to `output/<story>.testcases.json`.
 ## Observations (Day 37)
 - Model returns valid JSON in JSON mode, but the shape is still validated in code.
 - Reviewed the generated login test cases manually against the acceptance criteria.
+
+## Prompt design (Day 38)
+- System prompt and user prompt live in prompts/ as separate template files.
+- src/template.ts fills {{variables}} and fails loudly if one is missing.
+- The prompt asks for assumptions and a traceTo field per test case, so every test points back to a requirement line.
+- Output is validated with a zod schema (src/schema.ts) before it is saved.
+- npm test runs offline tests for the template renderer and the schema.
+- Try: npm run generate -- stories/coupon.md
