@@ -17,6 +17,7 @@ export type GenerateOptions = {
   edge?: number;
   focus?: string;
   maxAttempts?: number;
+  promptVersion?: "v1" | "v2";
 };
 
 export type Counts = { positive: number; negative: number; edge: number };
@@ -68,13 +69,14 @@ export async function generateTestCases(
   const ask: AskFn = deps.ask ?? (await import("./llm.js")).ask;
   const sleep = deps.sleep ?? defaultSleep;
   const maxAttempts = opts.maxAttempts ?? 3;
+  const version = opts.promptVersion ?? "v2";
   const want: Counts = {
     positive: opts.positive ?? 3,
     negative: opts.negative ?? 3,
     edge: opts.edge ?? 2,
   };
 
-  const system = await loadPrompt("test-case.system.md");
+  const system = await loadPrompt(`test-case.system.${version}.md`);
   const userTemplate = await loadPrompt("test-case.user.md");
   const basePrompt = render(userTemplate, {
     requirement,

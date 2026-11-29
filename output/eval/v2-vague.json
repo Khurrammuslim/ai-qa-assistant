@@ -1,0 +1,136 @@
+{
+  "feature": "Password reset",
+  "assumptions": [
+    "Is there a dedicated password reset page accessible via a link?",
+    "What is the exact success message displayed after requesting a password reset?",
+    "What are the specific password complexity rules or length limits, if any?"
+  ],
+  "testCases": [
+    {
+      "id": "TC-001",
+      "title": "Reset password with valid registered email address",
+      "type": "positive",
+      "priority": "P1",
+      "preconditions": [
+        "User has a registered account with a valid email address"
+      ],
+      "steps": [
+        "Navigate to the password reset page",
+        "Enter the valid registered email address",
+        "Submit the password reset form"
+      ],
+      "expected": "A password reset confirmation message is displayed",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-002",
+      "title": "Reset password with valid token from email link",
+      "type": "positive",
+      "priority": "P1",
+      "preconditions": [
+        "User has received a password reset email"
+      ],
+      "steps": [
+        "Click the password reset link in the email",
+        "Enter a new password",
+        "Confirm the new password",
+        "Submit the new password form"
+      ],
+      "expected": "Password is updated successfully and user can log in with the new password",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-003",
+      "title": "Access password reset page from login interface",
+      "type": "positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is on the login page"
+      ],
+      "steps": [
+        "Click the password reset link or button"
+      ],
+      "expected": "User is redirected to the password reset initiation page",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-004",
+      "title": "Reset password with unregistered email address",
+      "type": "negative",
+      "priority": "P2",
+      "preconditions": [
+        "Email address is not registered in the system"
+      ],
+      "steps": [
+        "Navigate to the password reset page",
+        "Enter the unregistered email address",
+        "Submit the password reset form"
+      ],
+      "expected": "An appropriate error message is displayed indicating the email is not found",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-005",
+      "title": "Reset password with invalid email format",
+      "type": "negative",
+      "priority": "P2",
+      "preconditions": [
+        "User is on the password reset page"
+      ],
+      "steps": [
+        "Enter an improperly formatted email address",
+        "Submit the password reset form"
+      ],
+      "expected": "Validation error for incorrect email format is displayed",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-006",
+      "title": "Reset password using an expired reset token",
+      "type": "negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has an expired password reset token link"
+      ],
+      "steps": [
+        "Click the expired password reset link",
+        "Enter a new password",
+        "Submit the form"
+      ],
+      "expected": "An error message indicating the token has expired is displayed",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-007",
+      "title": "Reset password with minimum boundary length password",
+      "type": "edge",
+      "priority": "P2",
+      "preconditions": [
+        "User has opened the new password entry screen via reset token"
+      ],
+      "steps": [
+        "Enter a new password that meets the exact minimum character boundary",
+        "Confirm the new password",
+        "Submit the form"
+      ],
+      "expected": "Password is accepted and updated successfully",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-008",
+      "title": "Reset password with password length just below minimum boundary",
+      "type": "edge",
+      "priority": "P2",
+      "preconditions": [
+        "User has opened the new password entry screen via reset token"
+      ],
+      "steps": [
+        "Enter a new password with a length one character below the minimum boundary",
+        "Confirm the new password",
+        "Submit the form"
+      ],
+      "expected": "Password update fails with a length requirement error message",
+      "traceTo": "Users should be able to reset their password."
+    }
+  ]
+}

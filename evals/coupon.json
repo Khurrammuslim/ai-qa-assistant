@@ -1,0 +1,4 @@
+{
+  "mustCover": ["SAVE10", "10 ?%|10 percent", "expired", "Invalid coupon code", "case|lowercase|uppercase", "empty cart", "one coupon|second coupon|only one"],
+  "forbidden": ["free shipping", "gift card", "stackable", "loyalty", "minimum order", "bogo"]
+}

@@ -108,3 +108,15 @@ test("rejects duplicate test case ids", async () => {
     GenerationError,
   );
 });
+
+test("loads the requested prompt version", async () => {
+  const systems: string[] = [];
+  const ask = async (_p: string, o?: { system?: string }) => {
+    systems.push(o?.system ?? "");
+    return makeSuite(GOOD);
+  };
+  await generateTestCases("req", { promptVersion: "v1" }, { ask, sleep: noSleep });
+  await generateTestCases("req", { promptVersion: "v2" }, { ask, sleep: noSleep });
+  assert.ok(!systems[0].includes("Cover EVERY"));
+  assert.ok(systems[1].includes("Cover EVERY"));
+});

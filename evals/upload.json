@@ -1,0 +1,4 @@
+{
+  "mustCover": ["JPG", "PNG", "2 MB", "File is too large", "Only JPG and PNG", "default avatar", "remov", "exactly|just (over|under)|2\\.1|1\\.9|2048"],
+  "forbidden": ["crop", "drag", "resize", "compress", "camera", "filter", "virus|malware"]
+}

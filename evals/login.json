@@ -1,0 +1,4 @@
+{
+  "mustCover": ["/dashboard", "Invalid email or password", "lock", "15 min", "show password", "\\b(7|8)\\b"],
+  "forbidden": ["forgot password", "captcha", "2fa", "two-factor", "remember me", "social login", "facebook", "\\bsso\\b"]
+}

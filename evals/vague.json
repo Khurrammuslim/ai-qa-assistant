@@ -1,0 +1,5 @@
+{
+  "mustCover": ["reset"],
+  "forbidden": ["sms", "security question", "captcha", "two-factor", "2fa", "phone number"],
+  "minAssumptions": 3
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "version": "v1",
+    "story": "coupon",
+    "result": "PASS",
+    "attempts": 1,
+    "countsOk": true,
+    "trace": 1,
+    "coverage": 1,
+    "missing": [],
+    "forbiddenHits": [],
+    "assumptionsOk": true
+  },
+  {
+    "version": "v1",
+    "story": "login",
+    "result": "PASS",
+    "attempts": 1,
+    "countsOk": true,
+    "trace": 1,
+    "coverage": 1,
+    "missing": [],
+    "forbiddenHits": [],
+    "assumptionsOk": true
+  },
+  {
+    "version": "v1",
+    "story": "transfer",
+    "result": "PASS",
+    "attempts": 1,
+    "countsOk": true,
+    "trace": 1,
+    "coverage": 1,
+    "missing": [],
+    "forbiddenHits": [],
+    "assumptionsOk": true
+  },
+  {
+    "version": "v1",
+    "story": "upload",
+    "result": "PASS",
+    "attempts": 1,
+    "countsOk": true,
+    "trace": 1,
+    "coverage": 1,
+    "missing": [],
+    "forbiddenHits": [],
+    "assumptionsOk": true
+  },
+  {
+    "version": "v1",
+    "story": "vague",
+    "result": "FAIL",
+    "attempts": 1,
+    "countsOk": true,
+    "trace": 1,
+    "coverage": 1,
+    "missing": [],
+    "forbiddenHits": [],
+    "assumptionsOk": false
+  },
+  {
+    "version": "v2",
+    "story": "coupon",
+    "result": "PASS",
+    "attempts": 1,
+    "countsOk": true,
+    "trace": 1,
+    "coverage": 1,
+    "missing": [],
+    "forbiddenHits": [],
+    "assumptionsOk": true
+  },
+  {
+    "version": "v2",
+    "story": "login",
+    "result": "PASS",
+    "attempts": 1,
+    "countsOk": true,
+    "trace": 1,
+    "coverage": 1,
+    "missing": [],
+    "forbiddenHits": [],
+    "assumptionsOk": true
+  },
+  {
+    "version": "v2",
+    "story": "transfer",
+    "result": "PASS",
+    "attempts": 1,
+    "countsOk": true,
+    "trace": 1,
+    "coverage": 1,
+    "missing": [],
+    "forbiddenHits": [],
+    "assumptionsOk": true
+  },
+  {
+    "version": "v2",
+    "story": "upload",
+    "result": "PASS",
+    "attempts": 1,
+    "countsOk": true,
+    "trace": 1,
+    "coverage": 1,
+    "missing": [],
+    "forbiddenHits": [],
+    "assumptionsOk": true
+  },
+  {
+    "version": "v2",
+    "story": "vague",
+    "result": "PASS",
+    "attempts": 1,
+    "countsOk": true,
+    "trace": 1,
+    "coverage": 1,
+    "missing": [],
+    "forbiddenHits": [],
+    "assumptionsOk": true
+  }
+]

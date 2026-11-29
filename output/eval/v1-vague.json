@@ -1,0 +1,136 @@
+{
+  "feature": "Password reset",
+  "assumptions": [
+    "A password reset feature exists with a request page and a reset execution page",
+    "Users have a registered email address to receive reset instructions"
+  ],
+  "testCases": [
+    {
+      "id": "TC-001",
+      "title": "Request password reset with valid registered email",
+      "type": "positive",
+      "priority": "P1",
+      "preconditions": [
+        "User has a registered account with email 'user@example.com'"
+      ],
+      "steps": [
+        "Open the password reset request page",
+        "Enter 'user@example.com' in the email field",
+        "Click the submit button"
+      ],
+      "expected": "A success message is displayed indicating that password reset instructions have been sent",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-002",
+      "title": "Complete password reset with valid new password",
+      "type": "positive",
+      "priority": "P1",
+      "preconditions": [
+        "User has received a valid password reset link"
+      ],
+      "steps": [
+        "Click the password reset link",
+        "Enter a new valid password in the new password field",
+        "Confirm the new password",
+        "Click the update password button"
+      ],
+      "expected": "A success message is displayed indicating the password has been successfully reset",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-003",
+      "title": "Login with newly reset password",
+      "type": "positive",
+      "priority": "P1",
+      "preconditions": [
+        "User has successfully completed the password reset process with a new password"
+      ],
+      "steps": [
+        "Navigate to the login page",
+        "Enter the email and the new password",
+        "Click the login button"
+      ],
+      "expected": "User is successfully logged into their account",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-004",
+      "title": "Request password reset with unregistered email",
+      "type": "negative",
+      "priority": "P2",
+      "preconditions": [
+        "Email 'unknown@example.com' is not registered in the system"
+      ],
+      "steps": [
+        "Open the password reset request page",
+        "Enter 'unknown@example.com' in the email field",
+        "Click the submit button"
+      ],
+      "expected": "An error message is displayed indicating the email address is not found",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-005",
+      "title": "Submit password reset with mismatched confirmation password",
+      "type": "negative",
+      "priority": "P2",
+      "preconditions": [
+        "User is on the password reset execution page via a valid link"
+      ],
+      "steps": [
+        "Enter 'NewPassword123' in the new password field",
+        "Enter 'DifferentPassword123' in the confirm password field",
+        "Click the update password button"
+      ],
+      "expected": "An error message is displayed indicating that the passwords do not match",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-006",
+      "title": "Request password reset with improperly formatted email",
+      "type": "negative",
+      "priority": "P2",
+      "preconditions": [
+        "User is on the password reset request page"
+      ],
+      "steps": [
+        "Enter 'invalid-email-format' in the email field",
+        "Click the submit button"
+      ],
+      "expected": "An error message is displayed indicating the email format is invalid",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-007",
+      "title": "Request password reset with empty email field",
+      "type": "edge",
+      "priority": "P2",
+      "preconditions": [
+        "User is on the password reset request page"
+      ],
+      "steps": [
+        "Leave the email field blank",
+        "Click the submit button"
+      ],
+      "expected": "An error message is displayed indicating the email field cannot be empty",
+      "traceTo": "Users should be able to reset their password."
+    },
+    {
+      "id": "TC-008",
+      "title": "Complete password reset using an expired reset link",
+      "type": "edge",
+      "priority": "P2",
+      "preconditions": [
+        "User has an expired password reset link"
+      ],
+      "steps": [
+        "Click the expired password reset link",
+        "Enter a new valid password and confirmation",
+        "Click the update password button"
+      ],
+      "expected": "An error message is displayed indicating that the reset link has expired",
+      "traceTo": "Users should be able to reset their password."
+    }
+  ]
+}

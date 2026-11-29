@@ -39,3 +39,15 @@ Main function: src/generator.ts, exported from src/index.ts.
 - Throws GenerationError (with attempts and last raw output) when it gives up.
 - meta contains attempts, duration, counts per type and whether the mix matches the request.
 - The LLM call is injectable (deps.ask), so all of this is tested offline with a mock: npm test.
+
+## Prompt evaluation (Day 40)
+- prompts/test-case.system.v1.md is the baseline, v2 adds stricter rules (coverage of every criterion, boundary values, exact traceTo, assumptions for vague input).
+- stories/ holds 5 requirements, evals/ holds a rubric per story.
+- npm run eval runs every story against v1 and v2 and prints PASS/FAIL, trace %, coverage % and invented content.
+- Results and observations: docs/prompt-iterations.md
+
+## Prompt evaluation (Day 40)
+- prompts/test-case.system.v1.md is the baseline, v2 adds stricter rules (coverage of every criterion, boundary values, exact traceTo, assumptions for vague input).
+- stories/ holds 5 requirements, evals/ holds a rubric per story.
+- npm run eval runs every story against v1 and v2 and prints PASS/FAIL, trace %, coverage % and invented content.
+- Results and observations: docs/prompt-iterations.md

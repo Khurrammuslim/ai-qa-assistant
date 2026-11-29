@@ -1,0 +1,136 @@
+{
+  "feature": "Profile picture upload",
+  "assumptions": [
+    "User is logged in and located on the profile page",
+    "A default avatar is currently displayed when no picture is uploaded"
+  ],
+  "testCases": [
+    {
+      "id": "TC-001",
+      "title": "Upload valid JPG profile picture",
+      "type": "positive",
+      "priority": "P1",
+      "preconditions": [
+        "User is on the profile page",
+        "A valid JPG image file under 2 MB is available"
+      ],
+      "steps": [
+        "Select the JPG image file for upload",
+        "Confirm the upload"
+      ],
+      "expected": "The new picture is shown on the profile page immediately",
+      "traceTo": "Allowed formats are JPG and PNG. After upload the new picture is shown on the profile page immediately."
+    },
+    {
+      "id": "TC-002",
+      "title": "Upload valid PNG profile picture",
+      "type": "positive",
+      "priority": "P1",
+      "preconditions": [
+        "User is on the profile page",
+        "A valid PNG image file under 2 MB is available"
+      ],
+      "steps": [
+        "Select the PNG image file for upload",
+        "Confirm the upload"
+      ],
+      "expected": "The new picture is shown on the profile page immediately",
+      "traceTo": "Allowed formats are JPG and PNG. After upload the new picture is shown on the profile page immediately."
+    },
+    {
+      "id": "TC-003",
+      "title": "Remove uploaded profile picture",
+      "type": "positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is on the profile page",
+        "A profile picture is currently uploaded"
+      ],
+      "steps": [
+        "Click the remove picture option"
+      ],
+      "expected": "The default avatar is shown again",
+      "traceTo": "The user can remove the picture and the default avatar is shown again."
+    },
+    {
+      "id": "TC-004",
+      "title": "Upload file that is too large",
+      "type": "negative",
+      "priority": "P1",
+      "preconditions": [
+        "User is on the profile page",
+        "An image file larger than 2 MB is available"
+      ],
+      "steps": [
+        "Select the oversized image file for upload",
+        "Confirm the upload"
+      ],
+      "expected": "Error message 'File is too large (max 2 MB)' is displayed",
+      "traceTo": "Maximum file size is 2 MB. A file that is too large shows 'File is too large (max 2 MB)'."
+    },
+    {
+      "id": "TC-005",
+      "title": "Upload file with unsupported format",
+      "type": "negative",
+      "priority": "P1",
+      "preconditions": [
+        "User is on the profile page",
+        "An image file with an unsupported format (e.g., GIF) is available"
+      ],
+      "steps": [
+        "Select the unsupported format file for upload",
+        "Confirm the upload"
+      ],
+      "expected": "Error message 'Only JPG and PNG are allowed' is displayed",
+      "traceTo": "Allowed formats are JPG and PNG. A file with a wrong format shows 'Only JPG and PNG are allowed'."
+    },
+    {
+      "id": "TC-006",
+      "title": "Upload file exceeding size limit by invalidating backend validation",
+      "type": "negative",
+      "priority": "P2",
+      "preconditions": [
+        "User is on the profile page",
+        "A file of incorrect format that is also oversized is available"
+      ],
+      "steps": [
+        "Select the oversized unsupported file for upload",
+        "Confirm the upload"
+      ],
+      "expected": "Error message 'Only JPG and PNG are allowed' or 'File is too large (max 2 MB)' is displayed",
+      "traceTo": "Maximum file size is 2 MB. A file with a wrong format shows 'Only JPG and PNG are allowed'."
+    },
+    {
+      "id": "TC-007",
+      "title": "Upload profile picture with exact maximum file size of 2 MB",
+      "type": "edge",
+      "priority": "P2",
+      "preconditions": [
+        "User is on the profile page",
+        "A JPG or PNG image file with a size of exactly 2 MB is available"
+      ],
+      "steps": [
+        "Select the 2 MB image file for upload",
+        "Confirm the upload"
+      ],
+      "expected": "The new picture is shown on the profile page immediately",
+      "traceTo": "Maximum file size is 2 MB. After upload the new picture is shown on the profile page immediately."
+    },
+    {
+      "id": "TC-008",
+      "title": "Upload profile picture with file size just above 2 MB",
+      "type": "edge",
+      "priority": "P2",
+      "preconditions": [
+        "User is on the profile page",
+        "A JPG or PNG image file with a size of 2 MB plus 1 byte is available"
+      ],
+      "steps": [
+        "Select the 2 MB plus 1 byte image file for upload",
+        "Confirm the upload"
+      ],
+      "expected": "Error message 'File is too large (max 2 MB)' is displayed",
+      "traceTo": "Maximum file size is 2 MB. A file that is too large shows 'File is too large (max 2 MB)'."
+    }
+  ]
+}
