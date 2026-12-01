@@ -3,150 +3,165 @@ import { test } from "@playwright/test";
 
 test.describe("Login", () => {
   // Assumptions made by the generator:
-  //   - The login page is accessible at the root URL or /login
-  //   - Account locking applies globally to the specific user account after 5 consecutive failed attempts
+  //   - Assume the login page is accessible at the root URL or a specified login route.
+  //   - Assume locked account state prevents login attempts and shows a relevant message or remains locked during the 15-minute window.
+  //   - Assume the password field is masked by default.
 
-  test.fixme("TC-001: Login with valid credentials redirects to dashboard", {
+  test.fixme("TC-001: Successful login with valid credentials", {
     tag: ["@P1","@positive"],
     annotation: [{ type: "traceTo", description: "Valid credentials redirect the user to /dashboard." }],
   }, async ({ page }) => {
     // Preconditions:
-    //   - User is on the login page
-    //   - A registered user account exists with a valid email and a password of at least 8 characters
-    await test.step("1. Enter a valid email in the email field", async () => {
+    //   - User is registered with valid email and password
+    await test.step("1. Open the login page", async () => {
       // TODO: implement this step
     });
-    await test.step("2. Enter a valid password in the password field", async () => {
+    await test.step("2. Enter a valid email in the email field", async () => {
       // TODO: implement this step
     });
-    await test.step("3. Click the login button", async () => {
+    await test.step("3. Enter a valid password of at least 8 characters in the password field", async () => {
       // TODO: implement this step
     });
-    await test.step("Expect: The user is redirected to /dashboard", async () => {
+    await test.step("4. Click the login button", async () => {
+      // TODO: implement this step
+    });
+    await test.step("Expect: Valid credentials redirect the user to /dashboard.", async () => {
       // TODO: add assertion
     });
   });
 
-  test.fixme("TC-002: Show password toggle reveals the password", {
+  test.fixme("TC-002: Reveal password using Show password toggle", {
     tag: ["@P2","@positive"],
     annotation: [{ type: "traceTo", description: "A \"Show password\" toggle reveals and hides the password field." }],
   }, async ({ page }) => {
     // Preconditions:
     //   - User is on the login page
-    //   - Password field contains input
-    await test.step("1. Click the \"Show password\" toggle", async () => {
+    //   - Password field contains text
+    await test.step("1. Click the 'Show password' toggle", async () => {
       // TODO: implement this step
     });
-    await test.step("Expect: The characters in the password field are visible", async () => {
+    await test.step("Expect: A 'Show password' toggle reveals and hides the password field.", async () => {
       // TODO: add assertion
     });
   });
 
-  test.fixme("TC-003: Show password toggle hides the password after being revealed", {
+  test.fixme("TC-003: Hide password using Show password toggle after revealing", {
     tag: ["@P2","@positive"],
     annotation: [{ type: "traceTo", description: "A \"Show password\" toggle reveals and hides the password field." }],
   }, async ({ page }) => {
     // Preconditions:
     //   - User is on the login page
-    //   - Password field contains input
-    //   - "Show password" toggle is currently enabled and password is visible
-    await test.step("1. Click the \"Show password\" toggle again", async () => {
+    //   - Password is currently revealed via the toggle
+    await test.step("1. Click the 'Show password' toggle again", async () => {
       // TODO: implement this step
     });
-    await test.step("Expect: The characters in the password field are masked", async () => {
+    await test.step("Expect: A 'Show password' toggle reveals and hides the password field.", async () => {
       // TODO: add assertion
     });
   });
 
-  test.fixme("TC-004: Login with invalid credentials shows error and stays on page", {
+  test.fixme("TC-004: Login failure with invalid credentials", {
     tag: ["@P1","@negative"],
     annotation: [{ type: "traceTo", description: "Invalid credentials show the error \"Invalid email or password\" and the user stays on the login page." }],
   }, async ({ page }) => {
     // Preconditions:
     //   - User is on the login page
-    await test.step("1. Enter an incorrect email or password", async () => {
+    await test.step("1. Enter an invalid email or password", async () => {
       // TODO: implement this step
     });
     await test.step("2. Click the login button", async () => {
       // TODO: implement this step
     });
-    await test.step("Expect: The error message \"Invalid email or password\" is displayed and the user stays on the login page", async () => {
+    await test.step("Expect: Invalid credentials show the error \"Invalid email or password\" and the user stays on the login page.", async () => {
       // TODO: add assertion
     });
   });
 
-  test.fixme("TC-005: Login with invalid email format", {
+  test.fixme("TC-005: Login failure with invalid email format", {
     tag: ["@P1","@negative"],
     annotation: [{ type: "traceTo", description: "Email must be a valid email format." }],
   }, async ({ page }) => {
     // Preconditions:
     //   - User is on the login page
-    await test.step("1. Enter an email without a valid format in the email field", async () => {
+    await test.step("1. Enter an email without a valid email format", async () => {
       // TODO: implement this step
     });
-    await test.step("2. Enter a valid password in the password field", async () => {
+    await test.step("2. Enter a password", async () => {
       // TODO: implement this step
     });
     await test.step("3. Click the login button", async () => {
       // TODO: implement this step
     });
-    await test.step("Expect: The user remains on the login page and login is prevented due to invalid email format", async () => {
+    await test.step("Expect: Email must be a valid email format.", async () => {
       // TODO: add assertion
     });
   });
 
-  test.fixme("TC-006: Login with password shorter than 8 characters", {
+  test.fixme("TC-006: Login failure with password under minimum length", {
     tag: ["@P1","@negative"],
     annotation: [{ type: "traceTo", description: "Password must be at least 8 characters." }],
   }, async ({ page }) => {
     // Preconditions:
     //   - User is on the login page
-    await test.step("1. Enter a valid email in the email field", async () => {
+    await test.step("1. Enter a valid email", async () => {
       // TODO: implement this step
     });
-    await test.step("2. Enter a password with fewer than 8 characters in the password field", async () => {
+    await test.step("2. Enter a password with fewer than 8 characters", async () => {
       // TODO: implement this step
     });
     await test.step("3. Click the login button", async () => {
       // TODO: implement this step
     });
-    await test.step("Expect: The user remains on the login page and login is prevented due to password length", async () => {
+    await test.step("Expect: Password must be at least 8 characters.", async () => {
       // TODO: add assertion
     });
   });
 
-  test.fixme("TC-007: Account locks after 5 consecutive failed login attempts", {
+  test.fixme("TC-007: Account locks after exactly 5 failed attempts in a row", {
     tag: ["@P1","@edge"],
     annotation: [{ type: "traceTo", description: "After 5 failed attempts in a row the account is locked for 15 minutes." }],
   }, async ({ page }) => {
     // Preconditions:
     //   - User is on the login page
-    //   - A registered user account exists
-    await test.step("1. Enter valid email with an incorrect password 5 times in a row, clicking login each time", async () => {
+    await test.step("1. Fail login attempt 1", async () => {
       // TODO: implement this step
     });
-    await test.step("Expect: The account is locked for 15 minutes", async () => {
+    await test.step("2. Fail login attempt 2", async () => {
+      // TODO: implement this step
+    });
+    await test.step("3. Fail login attempt 3", async () => {
+      // TODO: implement this step
+    });
+    await test.step("4. Fail login attempt 4", async () => {
+      // TODO: implement this step
+    });
+    await test.step("5. Fail login attempt 5", async () => {
+      // TODO: implement this step
+    });
+    await test.step("Expect: After 5 failed attempts in a row the account is locked for 15 minutes.", async () => {
       // TODO: add assertion
     });
   });
 
-  test.fixme("TC-008: Login with password of exactly 8 characters", {
-    tag: ["@P2","@edge"],
+  test.fixme("TC-008: Password length meets the exact minimum boundary of 8 characters", {
+    tag: ["@P1","@edge"],
     annotation: [{ type: "traceTo", description: "Password must be at least 8 characters." }],
   }, async ({ page }) => {
     // Preconditions:
-    //   - User is on the login page
-    //   - A registered user account exists with a password of exactly 8 characters
-    await test.step("1. Enter the valid email", async () => {
+    //   - User is registered
+    await test.step("1. Open the login page", async () => {
       // TODO: implement this step
     });
-    await test.step("2. Enter the password of exactly 8 characters", async () => {
+    await test.step("2. Enter a valid email", async () => {
       // TODO: implement this step
     });
-    await test.step("3. Click the login button", async () => {
+    await test.step("3. Enter a password that is exactly 8 characters long", async () => {
       // TODO: implement this step
     });
-    await test.step("Expect: The user is redirected to /dashboard", async () => {
+    await test.step("4. Click the login button", async () => {
+      // TODO: implement this step
+    });
+    await test.step("Expect: Password must be at least 8 characters.", async () => {
       // TODO: add assertion
     });
   });

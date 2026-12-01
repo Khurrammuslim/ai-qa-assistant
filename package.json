@@ -10,7 +10,9 @@
     "generate": "tsx src/generate.ts",
     "eval": "tsx src/eval.ts",
     "to-spec": "tsx src/to-spec.ts",
-    "pw:list": "playwright test --list"
+    "pw:list": "playwright test --list",
+    "flow": "tsx src/flow.ts",
+    "flow:all": "tsx src/flow.ts --all && tsc --noEmit && playwright test --list"
   },
   "keywords": [],
   "author": "",

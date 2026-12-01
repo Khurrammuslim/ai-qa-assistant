@@ -1,94 +1,94 @@
 {
   "feature": "Checkout coupon",
   "assumptions": [
-    "The checkout page contains a coupon input field and an apply button",
-    "Order total updates dynamically upon successful coupon application"
+    "What is the exact UI element name for entering the coupon code?",
+    "Where is the order total displayed before and after applying the coupon?",
+    "Is there a specific button to submit the coupon code or does pressing enter trigger it?"
   ],
   "testCases": [
     {
       "id": "TC-001",
-      "title": "Apply valid uppercase coupon reduces order total by 10 percent",
+      "title": "Apply valid uppercase coupon SAVE10 to order",
       "type": "positive",
       "priority": "P1",
       "preconditions": [
-        "Cart is not empty with an order total of $100.00",
-        "Coupon 'SAVE10' is valid"
+        "Shopper has items in the cart",
+        "Coupon SAVE10 is valid"
       ],
       "steps": [
-        "Navigate to the checkout page",
-        "Enter 'SAVE10' in the coupon input field",
-        "Click the apply coupon button"
+        "Navigate to checkout",
+        "Enter SAVE10 in the coupon code field",
+        "Submit the coupon"
       ],
-      "expected": "The order total is reduced by 10 percent to $90.00",
-      "traceTo": "A valid coupon 'SAVE10' reduces the order total by 10 percent."
+      "expected": "A valid coupon 'SAVE10' reduces the order total by 10 percent.",
+      "traceTo": "A valid coupon \"SAVE10\" reduces the order total by 10 percent."
     },
     {
       "id": "TC-002",
-      "title": "Apply valid lowercase coupon reduces order total by 10 percent",
+      "title": "Apply valid lowercase coupon save10 due to case insensitivity",
       "type": "positive",
       "priority": "P2",
       "preconditions": [
-        "Cart is not empty with an order total of $100.00",
-        "Coupon 'save10' is valid"
+        "Shopper has items in the cart",
+        "Coupon SAVE10 is valid"
       ],
       "steps": [
-        "Navigate to the checkout page",
-        "Enter 'save10' in the coupon input field",
-        "Click the apply coupon button"
+        "Navigate to checkout",
+        "Enter save10 in the coupon code field",
+        "Submit the coupon"
       ],
-      "expected": "The order total is reduced by 10 percent to $90.00",
+      "expected": "A valid coupon 'SAVE10' reduces the order total by 10 percent.",
       "traceTo": "Coupon codes are not case sensitive."
     },
     {
       "id": "TC-003",
-      "title": "Apply valid mixed case coupon reduces order total by 10 percent",
+      "title": "Apply valid mixed case coupon SaVe10",
       "type": "positive",
-      "priority": "P2",
+      "priority": "P3",
       "preconditions": [
-        "Cart is not empty with an order total of $100.00",
-        "Coupon 'SaVe10' is valid"
+        "Shopper has items in the cart",
+        "Coupon SAVE10 is valid"
       ],
       "steps": [
-        "Navigate to the checkout page",
-        "Enter 'SaVe10' in the coupon input field",
-        "Click the apply coupon button"
+        "Navigate to checkout",
+        "Enter SaVe10 in the coupon code field",
+        "Submit the coupon"
       ],
-      "expected": "The order total is reduced by 10 percent to $90.00",
+      "expected": "A valid coupon 'SAVE10' reduces the order total by 10 percent.",
       "traceTo": "Coupon codes are not case sensitive."
     },
     {
       "id": "TC-004",
-      "title": "Apply expired coupon shows expiration message",
+      "title": "Apply expired coupon shows correct error message",
       "type": "negative",
       "priority": "P1",
       "preconditions": [
-        "Cart is not empty",
-        "Coupon 'EXPIRED10' is expired"
+        "Shopper has items in the cart",
+        "Coupon is expired"
       ],
       "steps": [
-        "Navigate to the checkout page",
-        "Enter 'EXPIRED10' in the coupon input field",
-        "Click the apply coupon button"
+        "Navigate to checkout",
+        "Enter the expired coupon code",
+        "Submit the coupon"
       ],
-      "expected": "The message 'This coupon has expired' is displayed",
-      "traceTo": "An expired coupon shows the message 'This coupon has expired'."
+      "expected": "An expired coupon shows the message \"This coupon has expired\".",
+      "traceTo": "An expired coupon shows the message \"This coupon has expired\"."
     },
     {
       "id": "TC-005",
-      "title": "Apply unknown coupon shows invalid coupon code message",
+      "title": "Apply unknown coupon shows correct error message",
       "type": "negative",
       "priority": "P1",
       "preconditions": [
-        "Cart is not empty",
-        "Coupon 'UNKNOWN99' does not exist in the system"
+        "Shopper has items in the cart"
       ],
       "steps": [
-        "Navigate to the checkout page",
-        "Enter 'UNKNOWN99' in the coupon input field",
-        "Click the apply coupon button"
+        "Navigate to checkout",
+        "Enter an unknown coupon code",
+        "Submit the coupon"
       ],
-      "expected": "The message 'Invalid coupon code' is displayed",
-      "traceTo": "An unknown coupon shows the message 'Invalid coupon code'."
+      "expected": "An unknown coupon shows the message \"Invalid coupon code\".",
+      "traceTo": "An unknown coupon shows the message \"Invalid coupon code\"."
     },
     {
       "id": "TC-006",
@@ -96,50 +96,47 @@
       "type": "negative",
       "priority": "P1",
       "preconditions": [
-        "Cart is empty",
-        "Coupon 'SAVE10' is valid"
+        "Shopper cart is empty"
       ],
       "steps": [
-        "Navigate to the checkout page",
-        "Enter 'SAVE10' in the coupon input field",
-        "Click the apply coupon button"
+        "Navigate to checkout",
+        "Enter SAVE10 in the coupon code field",
+        "Submit the coupon"
       ],
-      "expected": "The coupon is not applied to the empty cart",
+      "expected": "A coupon cannot be applied to an empty cart.",
       "traceTo": "A coupon cannot be applied to an empty cart."
     },
     {
       "id": "TC-007",
-      "title": "Apply a second valid coupon when one is already applied",
+      "title": "Attempt to apply a second coupon when one is already applied",
       "type": "edge",
-      "priority": "P1",
+      "priority": "P2",
       "preconditions": [
-        "Cart is not empty",
-        "Coupon 'SAVE10' is already applied to the order"
+        "Shopper has items in the cart",
+        "First coupon SAVE10 is already successfully applied"
       ],
       "steps": [
-        "Navigate to the checkout page",
-        "Enter 'SAVE10' in the coupon input field",
-        "Click the apply coupon button"
+        "Enter a second coupon code in the coupon field",
+        "Submit the second coupon"
       ],
-      "expected": "Only one coupon can be applied per order",
+      "expected": "Only one coupon can be applied per order.",
       "traceTo": "Only one coupon can be applied per order."
     },
     {
       "id": "TC-008",
-      "title": "Apply coupon with leading and trailing spaces",
+      "title": "Apply coupon to a cart with exactly one minimum-priced item",
       "type": "edge",
-      "priority": "P3",
+      "priority": "P2",
       "preconditions": [
-        "Cart is not empty with an order total of $100.00",
-        "Coupon 'SAVE10' is valid"
+        "Shopper cart has exactly one item"
       ],
       "steps": [
-        "Navigate to the checkout page",
-        "Enter ' SAVE10 ' in the coupon input field",
-        "Click the apply coupon button"
+        "Navigate to checkout",
+        "Enter SAVE10 in the coupon code field",
+        "Submit the coupon"
       ],
-      "expected": "The order total is reduced by 10 percent to $90.00",
-      "traceTo": "A valid coupon 'SAVE10' reduces the order total by 10 percent."
+      "expected": "A valid coupon 'SAVE10' reduces the order total by 10 percent.",
+      "traceTo": "A valid coupon \"SAVE10\" reduces the order total by 10 percent."
     }
   ]
 }

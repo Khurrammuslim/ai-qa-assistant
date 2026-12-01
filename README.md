@@ -59,3 +59,15 @@ Main function: src/generator.ts, exported from src/index.ts.
 - Usage: npm run generate -- stories/login.md, then npm run to-spec, then npm run pw:list
 - Generated specs live in generated/ and are type-checked by npm run typecheck.
 - Limitation: steps are TODO stubs. Selectors and assertions still have to be implemented by hand.
+
+## End-to-end flow (Day 42)
+One command runs the whole chain for a story: generate (with retries) -> schema validation -> rubric score -> requirement traceability -> Playwright spec -> markdown report.
+
+    npm run flow -- stories/login.md     # one story
+    npm run flow:all                     # all stories, then tsc and playwright --list
+
+- Outputs per story: output/<story>.suite.json, output/<story>.report.md, generated/<story>.spec.ts
+- Status PASS means the rubric passed (if one exists) and every acceptance criterion maps to at least one test. Otherwise REVIEW.
+- A generation error gives status ERROR and a non-zero exit code.
+- Pipeline code (src/pipeline.ts) takes the LLM call as an injectable dependency, so it is tested offline with a mock (npm test).
+- Limitation: criterion-to-test mapping uses word overlap with traceTo, so it can produce false matches or misses. Read the report, do not trust it blindly.

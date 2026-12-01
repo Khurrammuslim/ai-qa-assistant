@@ -1,136 +1,136 @@
 {
   "feature": "Password reset",
   "assumptions": [
-    "A password reset feature exists and is accessible via a login or password recovery page.",
-    "The system has a mechanism to accept a user identifier (such as email) to initiate a password reset.",
-    "The system allows setting a new password upon following a password reset flow."
+    "Is there a dedicated password reset page accessible via a link?",
+    "What is the exact success message displayed after requesting a password reset?",
+    "What is the exact error message displayed for an invalid email address during password reset?",
+    "What are the specific password complexity requirements for setting a new password?"
   ],
   "testCases": [
     {
       "id": "TC-001",
-      "title": "Initiate password reset with valid registered email",
+      "title": "Reset password with valid registered email",
       "type": "positive",
       "priority": "P1",
       "preconditions": [
-        "User has a registered account with the system"
+        "User has a registered account with a valid email"
       ],
       "steps": [
         "Navigate to the password reset page",
-        "Enter a valid registered email address in the reset field",
-        "Click the submit button"
+        "Enter the registered email address",
+        "Submit the password reset form"
       ],
-      "expected": "A password reset confirmation message is displayed",
+      "expected": "A password reset link is successfully sent to the email address",
       "traceTo": "Users should be able to reset their password."
     },
     {
       "id": "TC-002",
-      "title": "Complete password reset with valid new password",
+      "title": "Complete password reset using valid new password",
       "type": "positive",
       "priority": "P1",
       "preconditions": [
-        "User has received a valid password reset link"
+        "User received a password reset link"
       ],
       "steps": [
         "Click the password reset link",
-        "Enter a new password in the new password field",
+        "Enter a valid new password",
         "Confirm the new password",
-        "Submit the form"
+        "Submit the new password form"
       ],
-      "expected": "Password is successfully updated and a success message is displayed",
+      "expected": "The password is successfully updated and the user can log in with the new password",
       "traceTo": "Users should be able to reset their password."
     },
     {
       "id": "TC-003",
-      "title": "Login with newly reset password",
+      "title": "Access password reset page from login interface",
       "type": "positive",
-      "priority": "P1",
+      "priority": "P2",
       "preconditions": [
-        "User has successfully reset their password"
+        "User is on the login page"
       ],
       "steps": [
-        "Navigate to the login page",
-        "Enter the username and the new password",
-        "Click login"
+        "Click the password reset or forgot password option"
       ],
-      "expected": "User is successfully logged into the application",
+      "expected": "The password reset interface is displayed",
       "traceTo": "Users should be able to reset their password."
     },
     {
       "id": "TC-004",
-      "title": "Initiate password reset with unregistered email",
+      "title": "Reset password with unregistered email address",
       "type": "negative",
       "priority": "P2",
       "preconditions": [
-        "User is on the password reset page"
+        "Email address is not registered in the system"
       ],
       "steps": [
-        "Enter an unregistered email address in the reset field",
-        "Click the submit button"
+        "Navigate to the password reset page",
+        "Enter the unregistered email address",
+        "Submit the password reset form"
       ],
       "expected": "An error message indicating the email is not found is displayed",
       "traceTo": "Users should be able to reset their password."
     },
     {
       "id": "TC-005",
-      "title": "Submit password reset with empty email field",
+      "title": "Reset password with invalid email format",
       "type": "negative",
       "priority": "P2",
       "preconditions": [
         "User is on the password reset page"
       ],
       "steps": [
-        "Leave the email field empty",
-        "Click the submit button"
+        "Enter an invalid email format without an '@' symbol",
+        "Submit the password reset form"
       ],
-      "expected": "An error message indicating that the email field is required is displayed",
+      "expected": "An error message indicating invalid email format is displayed",
       "traceTo": "Users should be able to reset their password."
     },
     {
       "id": "TC-006",
-      "title": "Submit password reset with mismatched confirmation password",
+      "title": "Reset password with non-matching confirmation password",
       "type": "negative",
       "priority": "P2",
       "preconditions": [
-        "User is on the new password entry page"
+        "User has opened the password reset link"
       ],
       "steps": [
         "Enter a new password",
         "Enter a different confirmation password",
         "Submit the form"
       ],
-      "expected": "An error message indicating that the passwords do not match is displayed",
+      "expected": "An error message indicating passwords do not match is displayed",
       "traceTo": "Users should be able to reset their password."
     },
     {
       "id": "TC-007",
-      "title": "Initiate password reset with email containing leading and trailing spaces",
+      "title": "Reset password with minimum allowed length password",
       "type": "edge",
-      "priority": "P3",
+      "priority": "P2",
       "preconditions": [
-        "User has a registered account"
+        "User has opened the password reset link"
       ],
       "steps": [
-        "Navigate to the password reset page",
-        "Enter the registered email with leading and trailing spaces",
-        "Click the submit button"
+        "Enter a new password that meets the exact minimum character length",
+        "Confirm the new password",
+        "Submit the form"
       ],
-      "expected": "A password reset confirmation message is successfully displayed",
+      "expected": "The password is successfully updated",
       "traceTo": "Users should be able to reset their password."
     },
     {
       "id": "TC-008",
-      "title": "Submit password reset with maximum allowed length password",
+      "title": "Reset password with password length one character below minimum",
       "type": "edge",
-      "priority": "P3",
+      "priority": "P2",
       "preconditions": [
-        "User is on the new password entry page"
+        "User has opened the password reset link"
       ],
       "steps": [
-        "Enter a new password that meets the maximum allowed character limit",
-        "Confirm the password",
+        "Enter a new password with length one character below the minimum requirement",
+        "Confirm the new password",
         "Submit the form"
       ],
-      "expected": "Password is successfully updated and a success message is displayed",
+      "expected": "An error indicating the password is too short is displayed",
       "traceTo": "Users should be able to reset their password."
     }
   ]
