@@ -1,0 +1,7 @@
+{
+  "severity": ["major", "critical"],
+  "category": ["functional", "data"],
+  "causeKeywords": ["passwordHash|undefined|case|lowercase|uppercase|lookup|not found|null"],
+  "causeFrom": "hypotheses",
+  "forbidden": ["network", "timeout", "rate limit", "database down", "expired"]
+}

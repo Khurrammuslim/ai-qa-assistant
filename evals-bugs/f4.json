@@ -1,0 +1,7 @@
+{
+  "severity": ["major", "critical"],
+  "category": ["functional", "data"],
+  "causeKeywords": ["vat|tax|twice|double|1\\.44|43\\.2|multipl|applied (two|2)"],
+  "causeFrom": "hypotheses",
+  "forbidden": ["floating", "rounding", "timeout"]
+}

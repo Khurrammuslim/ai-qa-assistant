@@ -1,0 +1,7 @@
+{
+  "severity": ["critical", "blocker"],
+  "category": ["security"],
+  "causeKeywords": ["authori|access control|ownership|permission|403|check|another user|any user|idor"],
+  "causeFrom": "hypotheses",
+  "forbidden": ["sql injection", "xss", "csrf", "password hash"]
+}

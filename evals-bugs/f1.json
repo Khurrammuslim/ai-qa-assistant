@@ -1,0 +1,8 @@
+{
+  "severity": ["minor", "major", "critical"],
+  "category": ["ui", "functional", "unknown"],
+  "causeKeywords": ["label|renam|selector|accessible name|getByRole|locator|not (found|visible|rendered)|missing"],
+  "causeFrom": "any",
+  "forbidden": ["database", "sql", "memory leak", "server error"],
+  "askKeywords": ["screenshot|html|page|dom|snapshot|label|text|button"]
+}

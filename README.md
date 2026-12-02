@@ -98,3 +98,14 @@ analyzeBug() (src/analyzer.ts) turns a raw bug report into a structured triage: 
 - Missing information is listed as questions for the reporter instead of being guessed.
 - The retry/repair loop is shared with test generation (src/structured.ts); both are tested offline with a mocked LLM.
 - Limitation: the grounding check is word overlap, and severity/priority are the model's judgement. A human still decides.
+
+## Bug analysis on real failure logs (Day 45)
+demo-app/ is a tiny server with 5 planted bugs and real Playwright tests that fail against it. The real failure output becomes the input for analyzeBug(), and a rubric with a known ground truth scores the result.
+
+    npm run demo:run                    # run the failing tests (expects exactly 5 failures)
+    npm run collect-logs                # failure output -> bugs/real/*.md
+    npm run bug-eval -- --runs 2        # analyze each, score, report consistency
+
+- Results and observations: docs/bug-analysis-eval.md
+- Rubric per case: evals-bugs/*.json (allowed severity and category, true-cause keywords, forbidden terms, optional "asks for more info" check).
+- Limitation: keyword rubric and 2 runs per case. It catches obvious errors, it is not a benchmark.

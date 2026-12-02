@@ -1,0 +1,8 @@
+{
+  "severity": ["minor", "major", "critical"],
+  "category": ["performance"],
+  "causeKeywords": ["slow|latency|timeout|timed out|delay|exceed|3000|respons"],
+  "causeFrom": "hypotheses",
+  "forbidden": ["500", "null pointer", "memory leak", "deadlock"],
+  "askKeywords": ["server|log|response time|how long|endpoint|slow|monitor|load"]
+}

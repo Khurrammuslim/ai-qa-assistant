@@ -13,7 +13,10 @@
     "pw:list": "playwright test --list",
     "flow": "tsx src/cli.ts generate",
     "flow:all": "tsx src/cli.ts all && tsc --noEmit && playwright test --list",
-    "qagen": "tsx src/cli.ts"
+    "qagen": "tsx src/cli.ts",
+    "demo:run": "tsx src/demo-run.ts",
+    "collect-logs": "tsx src/collect-logs.ts",
+    "bug-eval": "tsx src/bug-eval.ts"
   },
   "keywords": [],
   "author": "",

@@ -1,0 +1,130 @@
+[
+  {
+    "name": "f1-login-page-user-can-click-the",
+    "id": "f1",
+    "run": 1,
+    "pass": false,
+    "severity": "major",
+    "category": "functional",
+    "score": "5/6",
+    "ungrounded": 0,
+    "attempts": 1,
+    "failures": [
+      "missingInfo does not ask for the expected extra information"
+    ]
+  },
+  {
+    "name": "f1-login-page-user-can-click-the",
+    "id": "f1",
+    "run": 2,
+    "pass": false,
+    "severity": "major",
+    "category": "functional",
+    "score": "5/6",
+    "ungrounded": 0,
+    "attempts": 1,
+    "failures": [
+      "missingInfo does not ask for the expected extra information"
+    ]
+  },
+  {
+    "name": "f2-login-api-accepts-the-email-in",
+    "id": "f2",
+    "run": 1,
+    "pass": true,
+    "severity": "major",
+    "category": "functional",
+    "score": "5/5",
+    "ungrounded": 0,
+    "attempts": 1,
+    "failures": []
+  },
+  {
+    "name": "f2-login-api-accepts-the-email-in",
+    "id": "f2",
+    "run": 2,
+    "pass": true,
+    "severity": "major",
+    "category": "functional",
+    "score": "5/5",
+    "ungrounded": 0,
+    "attempts": 1,
+    "failures": []
+  },
+  {
+    "name": "f3-orders-api-responds-within-3-s",
+    "id": "f3",
+    "run": 1,
+    "pass": true,
+    "severity": "major",
+    "category": "performance",
+    "score": "6/6",
+    "ungrounded": 0,
+    "attempts": 1,
+    "failures": []
+  },
+  {
+    "name": "f3-orders-api-responds-within-3-s",
+    "id": "f3",
+    "run": 2,
+    "pass": true,
+    "severity": "minor",
+    "category": "performance",
+    "score": "6/6",
+    "ungrounded": 0,
+    "attempts": 1,
+    "failures": []
+  },
+  {
+    "name": "f4-cart-total-adds-20-vat-exactly",
+    "id": "f4",
+    "run": 1,
+    "pass": true,
+    "severity": "major",
+    "category": "functional",
+    "score": "5/5",
+    "ungrounded": 0,
+    "attempts": 1,
+    "failures": []
+  },
+  {
+    "name": "f4-cart-total-adds-20-vat-exactly",
+    "id": "f4",
+    "run": 2,
+    "pass": true,
+    "severity": "major",
+    "category": "functional",
+    "score": "5/5",
+    "ungrounded": 0,
+    "attempts": 1,
+    "failures": []
+  },
+  {
+    "name": "f5-a-user-cannot-read-another-use",
+    "id": "f5",
+    "run": 1,
+    "pass": false,
+    "severity": "major",
+    "category": "security",
+    "score": "4/5",
+    "ungrounded": 0,
+    "attempts": 2,
+    "failures": [
+      "severity \"major\" not in [critical, blocker]"
+    ]
+  },
+  {
+    "name": "f5-a-user-cannot-read-another-use",
+    "id": "f5",
+    "run": 2,
+    "pass": false,
+    "severity": "major",
+    "category": "security",
+    "score": "4/5",
+    "ungrounded": 0,
+    "attempts": 1,
+    "failures": [
+      "severity \"major\" not in [critical, blocker]"
+    ]
+  }
+]
