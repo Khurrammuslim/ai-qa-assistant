@@ -11,8 +11,9 @@
     "eval": "tsx src/eval.ts",
     "to-spec": "tsx src/to-spec.ts",
     "pw:list": "playwright test --list",
-    "flow": "tsx src/flow.ts",
-    "flow:all": "tsx src/flow.ts --all && tsc --noEmit && playwright test --list"
+    "flow": "tsx src/cli.ts generate",
+    "flow:all": "tsx src/cli.ts all && tsc --noEmit && playwright test --list",
+    "qagen": "tsx src/cli.ts"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +21,7 @@
   "type": "module",
   "dependencies": {
     "@google/genai": "^2.32.0",
+    "commander": "^14.0.3",
     "dotenv": "^18.0.10",
     "zod": "^4.6.7"
   },

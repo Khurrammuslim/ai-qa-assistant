@@ -71,3 +71,17 @@ One command runs the whole chain for a story: generate (with retries) -> schema 
 - A generation error gives status ERROR and a non-zero exit code.
 - Pipeline code (src/pipeline.ts) takes the LLM call as an injectable dependency, so it is tested offline with a mock (npm test).
 - Limitation: criterion-to-test mapping uses word overlap with traceTo, so it can produce false matches or misses. Read the report, do not trust it blindly.
+
+## CLI (Day 43)
+Built with commander (commands, options, validation) and readline (interactive mode).
+
+    npm run qagen -- generate stories/login.md --positive 5 --negative 5 --edge 3 --focus "security"
+    npm run qagen -- all --pause 10
+    npm run qagen -- new          # paste a requirement, answer a few questions
+    npm run qagen -- list         # which outputs exist per story
+    npm run qagen -- --help
+
+- Invalid options are rejected before any API call (exit code 1).
+- Per-story errors give status ERROR and a non-zero exit code, so the CLI can be used in CI.
+- The CLI definition (src/cli-program.ts) is separate from the wiring (src/cli.ts), so option parsing is tested offline with a fake runner.
+- npm run flow and npm run flow:all still work and now call the CLI.
