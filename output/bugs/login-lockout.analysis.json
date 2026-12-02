@@ -1,0 +1,39 @@
+{
+  "title": "lockout-service: account stays locked after 15 minutes when scheduler lease not acquired",
+  "summary": "Accounts remain locked indefinitely past the 15 minute lockout period because the unlock job scheduler fails to acquire a lease.",
+  "category": "functional",
+  "severity": "major",
+  "severityReason": "An important authentication feature is broken and users cannot log in without manual support intervention, though a workaround (support reset) exists.",
+  "priority": "P2",
+  "component": "lockout-service",
+  "environment": "Chrome 131, macOS 14.5, production, build 2.8.1",
+  "reproducibility": "always",
+  "reproSteps": [
+    "Enter a wrong password 5 times for user qa.user@example.com",
+    "See the message \"Your account is locked for 15 minutes\"",
+    "Wait 20 minutes",
+    "Enter the correct password"
+  ],
+  "expected": "Login succeeds after 15 minutes.",
+  "actual": "The message \"Your account is locked for 15 minutes\" is still shown. The account stays locked until support resets it.",
+  "missingInfo": [],
+  "hypotheses": [
+    {
+      "cause": "The scheduler lease cannot be acquired due to a distributed lock contention or expired lease mechanism failure.",
+      "confidence": "high",
+      "evidence": "2026-11-20T10:42:11Z WARN lockout-service: unlock job skipped, scheduler lease not acquired"
+    }
+  ],
+  "regressionTests": [
+    "Verify that the unlock job successfully acquires the scheduler lease under normal operating conditions.",
+    "Verify that locked accounts are automatically unlocked after the 15 minute window elapses.",
+    "Verify that failed scheduler lease acquisition triggers an alert or fallback unlocking mechanism."
+  ],
+  "tags": [
+    "lockout",
+    "auth",
+    "scheduler",
+    "account-lock",
+    "lease"
+  ]
+}

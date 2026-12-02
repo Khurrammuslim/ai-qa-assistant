@@ -1,0 +1,30 @@
+{
+  "title": "unknown: application is slow",
+  "summary": "The app is reported to be slow sometimes.",
+  "category": "performance",
+  "severity": "minor",
+  "severityReason": "The report only states the app is slow sometimes without detailing specific broken features or impact.",
+  "priority": "P4",
+  "component": "unknown",
+  "environment": "unknown",
+  "reproducibility": "intermittent",
+  "reproSteps": [],
+  "expected": "unknown",
+  "actual": "The app is slow sometimes",
+  "missingInfo": [
+    "What specific steps cause the app to be slow?",
+    "What environment or device is this occurring on?",
+    "What is the expected performance or load time?"
+  ],
+  "hypotheses": [],
+  "regressionTests": [
+    "Verify app response times under normal load.",
+    "Check for performance bottlenecks during peak usage."
+  ],
+  "tags": [
+    "performance",
+    "slowness",
+    "speed",
+    "unknown"
+  ]
+}

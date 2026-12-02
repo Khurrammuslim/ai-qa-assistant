@@ -1,0 +1,36 @@
+{
+  "title": "contact page: submit button has typo when viewed in browser",
+  "summary": "The submit button on the contact page has a spelling error, reading 'Sumbit' instead of 'Submit'.",
+  "category": "ui",
+  "severity": "trivial",
+  "severityReason": "It is a small cosmetic typo with an easy workaround and no functional impact.",
+  "priority": "P4",
+  "component": "contact page",
+  "environment": "Firefox 130 on Windows 11",
+  "reproducibility": "always",
+  "reproSteps": [
+    "Navigate to the contact page",
+    "Inspect the submit button"
+  ],
+  "expected": "The submit button should say 'Submit'.",
+  "actual": "The submit button says 'Sumbit'.",
+  "missingInfo": [],
+  "hypotheses": [
+    {
+      "cause": "Typo in the button label text in the source code or localization file.",
+      "confidence": "high",
+      "evidence": "The submit button on the contact page says 'Sumbit'."
+    }
+  ],
+  "regressionTests": [
+    "Verify the submit button text reads 'Submit' on the contact page.",
+    "Check all form buttons across the site for spelling errors."
+  ],
+  "tags": [
+    "typo",
+    "contact-page",
+    "ui",
+    "button",
+    "spelling"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "checkout: server error (500) and uncreated orders when clicking Pay now",
+  "summary": "Since build 4.12.0 release, about 3 of 10 customers receive a 500 error when clicking Pay now during checkout. In some cases, the card is charged but no order is created due to a NullPointerException at OrderMapper.java:88.",
+  "category": "functional",
+  "severity": "blocker",
+  "severityReason": "Money is charged from customers but no orders are created.",
+  "priority": "P1",
+  "component": "order-service",
+  "environment": "production, EU region, web and Android app",
+  "reproducibility": "intermittent",
+  "reproSteps": [
+    "Click Pay now"
+  ],
+  "expected": "Order is successfully created and payment is processed without error.",
+  "actual": "Customers get 'Something went wrong (500)', card may be charged without an order being created, and NullPointerException occurs.",
+  "missingInfo": [
+    "What are the exact steps to reproduce this issue?"
+  ],
+  "hypotheses": [
+    {
+      "cause": "Shipping address postal code is missing or null when mapping the order",
+      "confidence": "high",
+      "evidence": "ERROR order-service: NullPointerException at OrderMapper.map(OrderMapper.java:88) - field 'shippingAddress.postalCode' is null"
+    }
+  ],
+  "regressionTests": [
+    "Test checkout when shipping address postal code is null",
+    "Test checkout when shipping address postal code is present",
+    "Verify order creation occurs successfully when payment is processed"
+  ],
+  "tags": [
+    "checkout",
+    "500-error",
+    "order-service",
+    "nullpointerexception",
+    "payment"
+  ]
+}

@@ -85,3 +85,16 @@ Built with commander (commands, options, validation) and readline (interactive m
 - Per-story errors give status ERROR and a non-zero exit code, so the CLI can be used in CI.
 - The CLI definition (src/cli-program.ts) is separate from the wiring (src/cli.ts), so option parsing is tested offline with a fake runner.
 - npm run flow and npm run flow:all still work and now call the CLI.
+
+## Bug analysis (Day 44)
+analyzeBug() (src/analyzer.ts) turns a raw bug report into a structured triage: normalized title, category, severity and priority, repro steps, missing information, root-cause hypotheses and regression test ideas.
+
+    npm run qagen -- analyze bugs/login-lockout.md
+    npm run qagen -- analyze bugs/*.md --pause 10
+
+- Output per bug: output/bugs/<bug>.analysis.json and .analysis.md
+- Severity and priority must be consistent (a blocker cannot be P3/P4, a trivial bug cannot be P1/P2). Inconsistent answers trigger the repair retry.
+- Hypotheses are labelled as possible causes. Each one needs evidence, and the code checks that the evidence text really appears in the report. Ungrounded ones are flagged in the report.
+- Missing information is listed as questions for the reporter instead of being guessed.
+- The retry/repair loop is shared with test generation (src/structured.ts); both are tested offline with a mocked LLM.
+- Limitation: the grounding check is word overlap, and severity/priority are the model's judgement. A human still decides.
