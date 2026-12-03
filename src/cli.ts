@@ -10,6 +10,7 @@ import {
 } from "./cli-program.js";
 import { runPipeline } from "./pipeline.js";
 import { registerAnalyze } from "./cli-analyze.js";
+import { registerJiraCreate } from "./cli-jira.js";
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -171,6 +172,7 @@ const runner: Runner = {
 
 const program = buildProgram(runner);
 registerAnalyze(program);
+registerJiraCreate(program);
 
 program.parseAsync(process.argv).catch((e) => {
   console.error(e instanceof Error ? e.message : e);

@@ -139,3 +139,16 @@ Setup: free Jira Cloud site, a Kanban project (key QAD), and an API token (creat
 - src/jira-client.ts uses Basic auth (email:token), a 10 second timeout, and friendly errors for 401, 403, 404, 429 and network failures. Errors never contain the token.
 - The client takes the fetch function as a parameter, so it is tested offline with mocks (npm test).
 - Secrets live only in .env (gitignored). .env.example has placeholders.
+
+## Jira issues from bug analysis (Day 47)
+createJiraIssue() (src/jira-issue.ts) turns a bug analysis into a Jira Bug: one-line summary, ADF description (triage, steps, expected vs actual, missing info, hypotheses, regression ideas), labels and priority.
+
+    npm run qagen -- jira-create output/bugs/*.analysis.json           # dry run, prints a preview
+    npm run qagen -- jira-create output/bugs/*.analysis.json --send    # really creates the issues
+
+- Dry run is the default. Nothing is written to Jira without --send.
+- Duplicate guard: a hash of each analysis file is stored in output/jira-created.json. A second run skips files that were already sent (--force overrides).
+- Input is validated before any request (summary length, label format). Labels are sanitized (lowercase, no spaces).
+- If the Jira project has no Priority field, the request is retried once without it. The suggested priority is always written in the description too.
+- The description uses Atlassian Document Format (src/adf.ts). Empty sections get a fallback sentence instead of an empty list, which Jira would reject.
+- Everything runs offline in tests with a mocked fetch (npm test).

@@ -1,0 +1,26 @@
+{
+  "775df36bb556f140": {
+    "key": "KAN-4",
+    "url": "https://khurram-qa.atlassian.net/browse/KAN-4",
+    "createdAt": "2026-12-03T23:57:18.448Z",
+    "source": "checkout-500.analysis.json"
+  },
+  "c078f1ccc2d6d726": {
+    "key": "KAN-5",
+    "url": "https://khurram-qa.atlassian.net/browse/KAN-5",
+    "createdAt": "2026-12-03T23:57:26.241Z",
+    "source": "login-lockout.analysis.json"
+  },
+  "eeae1e2d099db916": {
+    "key": "KAN-6",
+    "url": "https://khurram-qa.atlassian.net/browse/KAN-6",
+    "createdAt": "2026-12-03T23:57:27.036Z",
+    "source": "typo.analysis.json"
+  },
+  "bab424f6b087b585": {
+    "key": "KAN-7",
+    "url": "https://khurram-qa.atlassian.net/browse/KAN-7",
+    "createdAt": "2026-12-03T23:57:27.868Z",
+    "source": "vague.analysis.json"
+  }
+}
