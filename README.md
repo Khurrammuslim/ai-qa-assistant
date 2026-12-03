@@ -109,3 +109,33 @@ demo-app/ is a tiny server with 5 planted bugs and real Playwright tests that fa
 - Results and observations: docs/bug-analysis-eval.md
 - Rubric per case: evals-bugs/*.json (allowed severity and category, true-cause keywords, forbidden terms, optional "asks for more info" check).
 - Limitation: keyword rubric and 2 runs per case. It catches obvious errors, it is not a benchmark.
+
+## Jira connection (Day 46)
+Setup: free Jira Cloud site, a Kanban project (key QAD), and an API token (created with "Create API token", not the scoped variant, expiry 90 days).
+
+    JIRA_BASE_URL=https://<site>.atlassian.net
+    JIRA_EMAIL=<atlassian account email>
+    JIRA_API_TOKEN=<token>
+    JIRA_PROJECT_KEY=QAD
+
+    npm run jira:check     # verifies login, project and that Bug and Task issue types exist
+
+- src/jira-config.ts validates the settings before any request. The host must be *.atlassian.net so the token can never be sent to another server.
+- src/jira-client.ts uses Basic auth (email:token), a 10 second timeout, and friendly errors for 401, 403, 404, 429 and network failures. Errors never contain the token.
+- The client takes the fetch function as a parameter, so it is tested offline with mocks (npm test).
+- Secrets live only in .env (gitignored). .env.example has placeholders.
+
+## Jira connection (Day 46)
+Setup: free Jira Cloud site, a Kanban project (key QAD), and an API token (created with "Create API token", not the scoped variant, expiry 90 days).
+
+    JIRA_BASE_URL=https://<site>.atlassian.net
+    JIRA_EMAIL=<atlassian account email>
+    JIRA_API_TOKEN=<token>
+    JIRA_PROJECT_KEY=<key>
+
+    npm run jira:check     # verifies login, project and that Bug and Task issue types exist
+
+- src/jira-config.ts validates the settings before any request. The host must be *.atlassian.net so the token can never be sent to another server.
+- src/jira-client.ts uses Basic auth (email:token), a 10 second timeout, and friendly errors for 401, 403, 404, 429 and network failures. Errors never contain the token.
+- The client takes the fetch function as a parameter, so it is tested offline with mocks (npm test).
+- Secrets live only in .env (gitignored). .env.example has placeholders.

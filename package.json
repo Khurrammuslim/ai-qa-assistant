@@ -16,7 +16,8 @@
     "qagen": "tsx src/cli.ts",
     "demo:run": "tsx src/demo-run.ts",
     "collect-logs": "tsx src/collect-logs.ts",
-    "bug-eval": "tsx src/bug-eval.ts"
+    "bug-eval": "tsx src/bug-eval.ts",
+    "jira:check": "tsx src/jira-check.ts"
   },
   "keywords": [],
   "author": "",
