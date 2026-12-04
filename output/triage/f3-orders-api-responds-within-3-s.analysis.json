@@ -1,0 +1,38 @@
+{
+  "title": "orders API: request times out when GET /api/orders exceeds 3000ms limit",
+  "summary": "The Playwright test 'F3: orders API responds within 3 seconds' failed because the GET request to /api/orders exceeded the configured 3000ms timeout, taking 3035 ms.",
+  "category": "performance",
+  "severity": "minor",
+  "severityReason": "A performance test threshold was exceeded slightly by 35ms, but no hard system failure or data loss is reported.",
+  "priority": "P3",
+  "component": "orders API",
+  "environment": "Playwright 1.65.1, Node v20.20.1, Darwin 24.6.0, base URL http://localhost:3100",
+  "reproducibility": "unknown",
+  "reproSteps": [
+    "Send a GET request to http://localhost:3100/api/orders with a 3000ms timeout"
+  ],
+  "expected": "The orders API responds within 3 seconds (3000ms)",
+  "actual": "TimeoutError: apiRequestContext.get: Timeout 3000ms exceeded. Result: failed after 3035 ms",
+  "missingInfo": [
+    "What is the frequency or reproducibility of this timeout?",
+    "Are there any server-side logs or database bottlenecks contributing to the slow response?"
+  ],
+  "hypotheses": [
+    {
+      "cause": "The backend processing or database query for fetching orders is taking longer than 3 seconds.",
+      "confidence": "high",
+      "evidence": "TimeoutError: apiRequestContext.get: Timeout 3000ms exceeded."
+    }
+  ],
+  "regressionTests": [
+    "Verify that GET /api/orders responds in under 3000ms under standard load",
+    "Check API performance metrics for the /api/orders endpoint"
+  ],
+  "tags": [
+    "api",
+    "orders",
+    "timeout",
+    "performance",
+    "playwright"
+  ]
+}

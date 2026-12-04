@@ -17,7 +17,8 @@
     "demo:run": "tsx src/demo-run.ts",
     "collect-logs": "tsx src/collect-logs.ts",
     "bug-eval": "tsx src/bug-eval.ts",
-    "jira:check": "tsx src/jira-check.ts"
+    "jira:check": "tsx src/jira-check.ts",
+    "triage": "tsx src/cli.ts triage"
   },
   "keywords": [],
   "author": "",

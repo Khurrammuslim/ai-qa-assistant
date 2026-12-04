@@ -1,0 +1,35 @@
+{
+  "title": "api: a user can read another user's profile when authorization should restrict it",
+  "summary": "A Playwright test (api.spec.ts:14) failed because a request to read another user's profile with token 'tok-1' returned status 200 instead of the expected 403 Forbidden.",
+  "category": "security",
+  "severity": "major",
+  "severityReason": "An important authorization feature is broken allowing unauthorized data access, though a workaround or fix depends on backend permissions.",
+  "priority": "P2",
+  "component": "api",
+  "environment": "Playwright 1.65.1, Node v20.20.1, Darwin 24.6.0, base URL http://localhost:3100",
+  "reproducibility": "unknown",
+  "reproSteps": [
+    "Send an API request to read another user's profile using Authorization header 'Bearer tok-1'"
+  ],
+  "expected": "403",
+  "actual": "200",
+  "missingInfo": [],
+  "hypotheses": [
+    {
+      "cause": "The authorization middleware is not checking if the token owner matches the requested user profile ID.",
+      "confidence": "high",
+      "evidence": "Expected: 403\nReceived: 200"
+    }
+  ],
+  "regressionTests": [
+    "Verify that a standard user cannot access another user's profile endpoint and receives a 403 status code.",
+    "Verify that attempting to fetch another user's profile with a valid token for a different user returns forbidden."
+  ],
+  "tags": [
+    "api",
+    "authorization",
+    "security",
+    "profile",
+    "403"
+  ]
+}

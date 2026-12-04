@@ -1,0 +1,32 @@
+{
+  "f3-orders-api-responds-within-3-s": {
+    "key": "KAN-8",
+    "url": "https://khurram-qa.atlassian.net/browse/KAN-8",
+    "createdAt": "2026-12-04T00:22:44.133Z",
+    "source": "f3-orders-api-responds-within-3-s"
+  },
+  "f4-cart-total-adds-20-vat-exactly": {
+    "key": "KAN-9",
+    "url": "https://khurram-qa.atlassian.net/browse/KAN-9",
+    "createdAt": "2026-12-04T00:22:44.872Z",
+    "source": "f4-cart-total-adds-20-vat-exactly"
+  },
+  "f5-a-user-cannot-read-another-use": {
+    "key": "KAN-10",
+    "url": "https://khurram-qa.atlassian.net/browse/KAN-10",
+    "createdAt": "2026-12-04T00:22:45.600Z",
+    "source": "f5-a-user-cannot-read-another-use"
+  },
+  "f1-login-page-user-can-click-the": {
+    "key": "KAN-11",
+    "url": "https://khurram-qa.atlassian.net/browse/KAN-11",
+    "createdAt": "2026-12-04T00:22:46.411Z",
+    "source": "f1-login-page-user-can-click-the"
+  },
+  "f2-login-api-accepts-the-email-in": {
+    "key": "KAN-12",
+    "url": "https://khurram-qa.atlassian.net/browse/KAN-12",
+    "createdAt": "2026-12-04T00:22:47.474Z",
+    "source": "f2-login-api-accepts-the-email-in"
+  }
+}

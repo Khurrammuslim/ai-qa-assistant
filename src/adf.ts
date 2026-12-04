@@ -53,10 +53,16 @@ export function adfToText(d: AdfDoc): string {
     } else if (n.type === "bulletList") {
       for (const li of n.content ?? []) out.push(`- ${inline(li)}`);
       out.push("");
+    } else if (n.type === "codeBlock") {
+      out.push("```", inline(n), "```", "");
     } else if (n.type === "orderedList") {
       (n.content ?? []).forEach((li, i) => out.push(`${i + 1}. ${inline(li)}`));
       out.push("");
     }
   }
   return out.join("\n").trim();
+}
+
+export function codeBlock(value: string): AdfNode {
+  return { type: "codeBlock", content: [text(value)] };
 }

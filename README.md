@@ -152,3 +152,18 @@ createJiraIssue() (src/jira-issue.ts) turns a bug analysis into a Jira Bug: one-
 - If the Jira project has no Priority field, the request is retried once without it. The suggested priority is always written in the description too.
 - The description uses Atlassian Document Format (src/adf.ts). Empty sections get a fallback sentence instead of an empty list, which Jira would reject.
 - Everything runs offline in tests with a mocked fetch (npm test).
+
+## Full flow: failing test -> LLM triage -> Jira ticket (Day 48)
+One command runs the whole chain: Playwright tests fail against the demo app, the real failure output becomes a bug report, the LLM triages it, and a Jira Bug is created with the original log attached as a code block.
+
+    npm run triage                          # run tests, triage, preview only (nothing sent)
+    npm run triage -- --skip-tests --send   # create exactly the tickets you previewed
+    npm run triage -- --only f2,f4          # a subset
+
+- Dry run is the default. Sending needs --send.
+- The analysis is cached next to the report. A dry run followed by --skip-tests --send sends the analysis you reviewed (no second LLM call, no different answer).
+- Duplicate guard is per test: output/triage-ledger.json maps each failing test to its ticket. Re-running skips it (--force overrides). Tests that pass produce no ticket.
+- Each ticket has labels ai-triage, autotest and test-<name>, the triage sections, and the original failure output.
+- Config errors (Jira settings) are detected before the tests run. One failing analysis does not stop the other bugs.
+- The orchestration (src/triage.ts) takes tests, LLM and Jira as injected dependencies, so the whole flow is tested offline (npm test).
+- Limitation: tickets are filed from LLM output. Always read the preview before --send.
