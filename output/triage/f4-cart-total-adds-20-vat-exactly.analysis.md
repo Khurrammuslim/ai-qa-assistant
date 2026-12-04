@@ -1,16 +1,16 @@
 # Bug analysis: f4-cart-total-adds-20-vat-exactly
 
-**cart total: cart total adds 20% VAT incorrectly when items are requested**
+**cart: cart total adds 20% VAT incorrectly**
 
-The cart total API endpoint returns 43.2 for items '10,20' instead of the expected 36, indicating an incorrect VAT calculation.
+The cart total API endpoint returns 43.2 for items 10 and 20 instead of the expected 36.
 
 | Field | Value |
 | --- | --- |
 | Category | functional |
-| Severity | major - An important feature (cart total calculation) is broken and returning incorrect financial values, but a workaround is not specified and the system is not entirely unusable. |
+| Severity | major - Important financial/calculation feature broken, though a workaround or alternative calculation might exist. |
 | Priority | P2 |
 | Component | cart |
-| Environment | Playwright 1.65.1, Node v20.20.1, Darwin 24.6.0, base URL http://localhost:3100, project chromium |
+| Environment | Playwright 1.65.1, Node v20.20.1, Darwin 24.6.0, base URL http://localhost:3100 |
 | Reproducibility | unknown |
 
 ## Steps to reproduce
@@ -24,16 +24,14 @@ The cart total API endpoint returns 43.2 for items '10,20' instead of the expect
 none
 
 ## Hypotheses (possible causes, not facts)
-| Cause | Confidence | Evidence | Found in report |
-| --- | --- | --- | --- |
-| VAT is being applied incorrectly or multiple times resulting in 43.2 instead of 36 for items=10,20 | high | Expected: 36 Received: 43.2 | yes |
+none (the report has no evidence for a cause)
 
 ## Regression test ideas
-- Verify cart total API returns 36 when requesting items=10,20
-- Verify cart total calculation applies the correct tax percentage and rules
+- Verify cart total calculation for multiple item values.
+- Ensure VAT is applied correctly according to business logic.
 
 ## Tags
-`cart`, `vat`, `api`, `total`, `calculation`
+`cart`, `vat`, `total`, `api`, `calculation`
 
 ## Run info
-- Attempts: 0 | Time: 0 ms
+- Attempts: 1 | Time: 13026 ms

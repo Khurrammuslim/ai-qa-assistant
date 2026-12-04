@@ -1,32 +1,32 @@
 {
-  "title": "orders API: request times out when GET /api/orders exceeds 3000ms limit",
-  "summary": "The Playwright test 'F3: orders API responds within 3 seconds' failed because the GET request to /api/orders exceeded the configured 3000ms timeout, taking 3035 ms.",
+  "title": "orders API: request times out when GET /api/orders is called",
+  "summary": "The Playwright API test F3 ('orders API responds within 3 seconds') failed because the GET request to /api/orders exceeded the 3000ms timeout, taking 3027 ms.",
   "category": "performance",
-  "severity": "minor",
-  "severityReason": "A performance test threshold was exceeded slightly by 35ms, but no hard system failure or data loss is reported.",
-  "priority": "P3",
+  "severity": "major",
+  "severityReason": "An important API feature performance threshold is breached, causing test failure, though it is unclear if the service is completely down or just slow.",
+  "priority": "P2",
   "component": "orders API",
   "environment": "Playwright 1.65.1, Node v20.20.1, Darwin 24.6.0, base URL http://localhost:3100",
   "reproducibility": "unknown",
   "reproSteps": [
-    "Send a GET request to http://localhost:3100/api/orders with a 3000ms timeout"
+    "Send a GET request to http://localhost:3100/api/orders with a timeout of 3000ms"
   ],
-  "expected": "The orders API responds within 3 seconds (3000ms)",
-  "actual": "TimeoutError: apiRequestContext.get: Timeout 3000ms exceeded. Result: failed after 3035 ms",
+  "expected": "The orders API responds successfully within 3 seconds (3000ms).",
+  "actual": "TimeoutError: apiRequestContext.get: Timeout 3000ms exceeded after 3027 ms.",
   "missingInfo": [
-    "What is the frequency or reproducibility of this timeout?",
-    "Are there any server-side logs or database bottlenecks contributing to the slow response?"
+    "How frequently does this timeout occur?",
+    "What is the server-side load during this failure?"
   ],
   "hypotheses": [
     {
-      "cause": "The backend processing or database query for fetching orders is taking longer than 3 seconds.",
-      "confidence": "high",
+      "cause": "The backend query for orders is inefficient or database response is slow.",
+      "confidence": "medium",
       "evidence": "TimeoutError: apiRequestContext.get: Timeout 3000ms exceeded."
     }
   ],
   "regressionTests": [
-    "Verify that GET /api/orders responds in under 3000ms under standard load",
-    "Check API performance metrics for the /api/orders endpoint"
+    "Verify that GET /api/orders responds in under 3000ms under normal load",
+    "Check database query performance for fetching orders"
   ],
   "tags": [
     "api",

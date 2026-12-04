@@ -167,3 +167,8 @@ One command runs the whole chain: Playwright tests fail against the demo app, th
 - Config errors (Jira settings) are detected before the tests run. One failing analysis does not stop the other bugs.
 - The orchestration (src/triage.ts) takes tests, LLM and Jira as injected dependencies, so the whole flow is tested offline (npm test).
 - Limitation: tickets are filed from LLM output. Always read the preview before --send.
+
+## Project structure and error handling (Day 49)
+`src/` is split into core, testgen, bugs, jira, cli and scripts (see docs/architecture.md). `src/architecture.test.ts` enforces which folder may import which.
+
+Errors use one base class (`AppError` with an optional hint). Commands end with `runMain(main)` or `handleFatal`, which print the message and the tip and exit with code 1 (`DEBUG=1` also prints the stack). Dead code (`src/prompts.ts`) was removed.

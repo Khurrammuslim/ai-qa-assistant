@@ -1,12 +1,12 @@
 {
-  "title": "cart total: cart total adds 20% VAT incorrectly when items are requested",
-  "summary": "The cart total API endpoint returns 43.2 for items '10,20' instead of the expected 36, indicating an incorrect VAT calculation.",
+  "title": "cart: cart total adds 20% VAT incorrectly",
+  "summary": "The cart total API endpoint returns 43.2 for items 10 and 20 instead of the expected 36.",
   "category": "functional",
   "severity": "major",
-  "severityReason": "An important feature (cart total calculation) is broken and returning incorrect financial values, but a workaround is not specified and the system is not entirely unusable.",
+  "severityReason": "Important financial/calculation feature broken, though a workaround or alternative calculation might exist.",
   "priority": "P2",
   "component": "cart",
-  "environment": "Playwright 1.65.1, Node v20.20.1, Darwin 24.6.0, base URL http://localhost:3100, project chromium",
+  "environment": "Playwright 1.65.1, Node v20.20.1, Darwin 24.6.0, base URL http://localhost:3100",
   "reproducibility": "unknown",
   "reproSteps": [
     "Send a GET request to /api/cart/total?items=10,20"
@@ -14,22 +14,16 @@
   "expected": "36",
   "actual": "43.2",
   "missingInfo": [],
-  "hypotheses": [
-    {
-      "cause": "VAT is being applied incorrectly or multiple times resulting in 43.2 instead of 36 for items=10,20",
-      "confidence": "high",
-      "evidence": "Expected: 36\nReceived: 43.2"
-    }
-  ],
+  "hypotheses": [],
   "regressionTests": [
-    "Verify cart total API returns 36 when requesting items=10,20",
-    "Verify cart total calculation applies the correct tax percentage and rules"
+    "Verify cart total calculation for multiple item values.",
+    "Ensure VAT is applied correctly according to business logic."
   ],
   "tags": [
     "cart",
     "vat",
-    "api",
     "total",
+    "api",
     "calculation"
   ]
 }

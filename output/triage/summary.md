@@ -4,4 +4,8 @@ Mode: DRY RUN (nothing sent to Jira)
 
 | Bug | Severity | Priority | Ungrounded | Jira | Note |
 | --- | --- | --- | --- | --- | --- |
-| f4-cart-total-adds-20-vat-exactly | - | - | - | [KAN-9](https://khurram-qa.atlassian.net/browse/KAN-9) | is test ka ticket pehle se bana hua hai (dobara banane ke liye --force) |
+| f3-orders-api-responds-within-3-s | major | P2 | 0 | DRY-RUN | Jira mein kuch nahi bheja |
+| f4-cart-total-adds-20-vat-exactly | major | P2 | 0 | DRY-RUN | Jira mein kuch nahi bheja |
+| f5-a-user-cannot-read-another-use | major | P2 | 0 | DRY-RUN | Jira mein kuch nahi bheja |
+| f1-login-page-user-can-click-the | major | P2 | 0 | DRY-RUN | Jira mein kuch nahi bheja |
+| f2-login-api-accepts-the-email-in | major | P2 | 0 | DRY-RUN | Jira mein kuch nahi bheja |

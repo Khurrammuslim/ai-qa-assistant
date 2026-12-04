@@ -2,7 +2,7 @@ Title: cart total adds 20% VAT exactly once
 
 Source: Playwright test "api.spec.ts:8" in project chromium
 Environment: Playwright 1.65.1, Node v20.20.1, Darwin 24.6.0, base URL http://localhost:3100
-Result: failed after 40 ms
+Result: failed after 38 ms
 
 Failure output:
 

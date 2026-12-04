@@ -1,30 +1,30 @@
 {
   "title": "login API: returns 500 internal server error when email contains uppercase letters",
-  "summary": "The login API fails with a 500 Internal Server Error (TypeError: Cannot read properties of undefined (reading 'passwordHash')) when the email submitted in the request contains uppercase letters.",
+  "summary": "The login API fails with a 500 error and TypeError when attempting to log in using an email address containing uppercase letters.",
   "category": "functional",
   "severity": "major",
-  "severityReason": "An important authentication feature is broken resulting in server errors for valid inputs with different casing, although a workaround (using lowercase) likely exists.",
+  "severityReason": "Important authentication feature is broken for mixed-case emails, though users with lowercase emails may have a workaround.",
   "priority": "P2",
   "component": "login API",
   "environment": "Playwright 1.65.1, Node v20.20.1, Darwin 24.6.0, base URL http://localhost:3100",
   "reproducibility": "unknown",
   "reproSteps": [
-    "Send a POST request to the login API with data: { email: \"User@Example.com\", password: \"Passw0rd!\" }"
+    "Send a POST request to the login endpoint with email 'User@Example.com' and password 'Passw0rd!'"
   ],
   "expected": "200",
   "actual": "500",
   "missingInfo": [],
   "hypotheses": [
     {
-      "cause": "The backend lookup for the user record is case-sensitive, causing it to return undefined when uppercase letters are present, leading to a TypeError when trying to read 'passwordHash'.",
+      "cause": "The backend database lookup is case-sensitive for email addresses, causing it to return undefined for the user record, which then throws a TypeError when trying to read 'passwordHash'.",
       "confidence": "high",
       "evidence": "Error: {\"error\":\"TypeError: Cannot read properties of undefined (reading 'passwordHash')\"}"
     }
   ],
   "regressionTests": [
-    "Verify login API returns 200 when email contains mixed uppercase and lowercase letters",
-    "Verify login API successfully authenticates users regardless of email letter case",
-    "Verify login API handles missing or not-found users gracefully without throwing a 500 TypeError"
+    "Verify login API returns 200 when email is provided in all uppercase letters.",
+    "Verify login API returns 200 when email is provided in mixed-case letters.",
+    "Verify login API handles non-existent user emails gracefully without throwing a 500 TypeError."
   ],
   "tags": [
     "login",

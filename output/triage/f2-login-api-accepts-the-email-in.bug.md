@@ -2,7 +2,7 @@ Title: login API accepts the email in any letter case
 
 Source: Playwright test "login.spec.ts:8" in project chromium
 Environment: Playwright 1.65.1, Node v20.20.1, Darwin 24.6.0, base URL http://localhost:3100
-Result: failed after 42 ms
+Result: failed after 41 ms
 
 Failure output:
 
