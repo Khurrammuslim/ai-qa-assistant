@@ -1,0 +1,3 @@
+User can login with email and password.
+Wrong password shows an error message.
+After 5 failed attempts the account is locked for 15 minutes.

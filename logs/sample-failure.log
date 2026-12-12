@@ -1,0 +1,15 @@
+Test: Login > valid user can login
+URL: https://example.com/login
+Browser: chromium
+
+Error: expect(locator).toBeVisible() failed
+Locator: getByText('Welcome back')
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - waiting for getByText('Welcome back')
+
+Page snapshot after clicking Login: heading "Server error 500"
+    at login.spec.ts:14:50
